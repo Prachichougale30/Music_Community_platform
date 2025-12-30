@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Community Platform</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        object-fit: cover;
+        z-index: -2;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: -1;
+      }
+
+      .center-logo {
+        height: 160px;
+        width: 160px;
+        border-radius: 50%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 3px solid rgba(0, 255, 255, 0.8);
+        box-shadow: 0 0 22px #00eaff, 0 0 35px #ff00ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 30px;
+        animation: glow 3s infinite alternate ease-in-out;
+      }
+
+      .center-logo img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      @keyframes glow {
+        0% {
+          box-shadow: 0 0 18px #00eaff;
+        }
+        100% {
+          box-shadow: 0 0 35px #ff00ff;
+        }
+      }
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        animation: fadeIn 1.5s ease;
+        position: relative;
+        z-index: 10;
+      }
+
+      .hero h1 {
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        margin-top: 15px;
+        font-size: 18px;
+        max-width: 600px;
+      }
+
+      .start-btn {
+        margin-top: 40px;
+        background: #ffcc00;
+        color: black;
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+      }
+
+      .start-btn:hover {
+        background: white;
+      }
+
+      @media (max-width: 768px) {
+        .center-logo {
+          height: 120px;
+          width: 120px;
+        }
+
+        .hero h1 {
+          font-size: 35px;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bg-music" loop preload="auto" autoplay muted>
+      <source src="/assets/song.mp3" type="audio/mp3" />
+    </audio>
+
+    <script>
+      window.addEventListener('load', () => {
+        const music = document.getElementById('bg-music');
+        music.muted = false; // unmute after starting
+        const playPromise = music.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              console.log("Music is playing automatically!");
+            })
+            .catch(() => {
+              console.log("Autoplay blocked. User interaction needed.");
+            });
+        }
+      });
+    </script>
+
+    <!-- BG VIDEO -->
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="/assets/video1.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="overlay"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <!-- CENTER LOGO -->
+      <div class="center-logo">
+        <img src="/assets/logo.png" alt="Rhythm Circle Logo" />
+      </div>
+
+      <h1>You Have Talent.<br />But Don’t Know Where to Start?</h1>
+
+      <p>
+        This is the platform where new singers, musicians, and artists begin
+        their journey. Discover opportunities. Showcase your talent. Get
+        noticed.
+      </p>
+
+      <button class="start-btn" onclick="window.location.href='home.html'">
+        Start Your Journey →
+      </button>
+    </section>
+  </body>
+</html>

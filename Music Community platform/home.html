@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Rythm Community</title>
+
+    <!-- google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0f0c29;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo-area img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 3px solid #ffcc00;
+        object-fit: cover;
+        box-shadow: 0 0 15px #ffcc00;
+        animation: glow 2s infinite alternate;
+      }
+
+      @keyframes glow {
+        0% {
+          box-shadow: 0 0 10px #ffcc00;
+        }
+        100% {
+          box-shadow: 0 0 22px #f7ff0f;
+        }
+      }
+
+      .community-name {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 17px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #ffcc00;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 30px;
+        height: 3px;
+        background: white;
+        border-radius: 3px;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 50px 8%;
+        gap: 40px;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      }
+
+      .hero-text {
+        width: 50%;
+        animation: fadeIn 1.4s ease;
+      }
+
+      .hero-text h1 {
+        font-size: 60px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: white;
+      }
+
+      .hero-text p {
+        margin-top: 18px;
+        font-size: 20px;
+        opacity: 0.9;
+      }
+
+      .hero-btn {
+        margin-top: 35px;
+        background: #ffcc00;
+        padding: 15px 45px;
+        border: none;
+        border-radius: 40px;
+        font-size: 19px;
+        color: black;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+        box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+      }
+
+      .hero-btn:hover {
+        transform: scale(1.1);
+        background: white;
+      }
+
+      .hero-media {
+        width: 50%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-media video {
+        width: 100%;
+        height: 80vh;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.25);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ABOUT SECTION */
+      .about {
+        padding: 90px 10%;
+        text-align: center;
+        background: #15132e;
+      }
+
+      .about h2 {
+        font-size: 40px;
+        font-weight: 700;
+        background: linear-gradient(45deg, #ffcc00, #ff06f0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 25px;
+      }
+
+      .about p {
+        max-width: 850px;
+        margin: auto;
+        font-size: 19px;
+        line-height: 1.9;
+        opacity: 0.85;
+      }
+
+      /* CONTACT SECTION */
+      .contact {
+        padding: 80px 50px;
+        text-align: center;
+        background: linear-gradient(135deg, #14122d, #0f0c29);
+        color: white;
+      }
+
+      .contact-container h2 {
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        background: linear-gradient(
+          45deg,
+          #ff7e5f,
+          #ff4081
+        ); /* gradient colors */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .contact-sub {
+        font-size: 18px;
+        opacity: 0.85;
+        margin-bottom: 25px;
+      }
+
+      .contact-details p {
+        font-size: 19px;
+        margin: 8px 0;
+        opacity: 0.9;
+      }
+
+      /* Transparent / glass-like Footer */
+      #footer {
+        background: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ); /* very light transparent white */
+        backdrop-filter: blur(12px); /* glass effect */
+        color: #fff;
+        text-align: center;
+        padding: 50px 20px;
+        font-family: "Poppins", sans-serif;
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* subtle border */
+      }
+
+      /* Social icons */
+      .social-circle a {
+        display: inline-block;
+        margin: 0 12px;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1); /* transparent background */
+        color: #8162c9; /* gold accent */
+        text-align: center;
+        font-size: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Hover effect */
+      .social-circle a:hover {
+        color: #fff;
+        background: rgba(255, 204, 0, 0.9); /* golden hover */
+        transform: translateY(-5px) rotate(10deg);
+        box-shadow: 0 5px 15px rgba(255, 204, 0, 0.5);
+      }
+
+      /* Glow effect */
+      .social-circle a::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255, 204, 0, 0.1);
+        border-radius: 50%;
+        opacity: 0;
+        transition: all 0.4s ease;
+      }
+
+      .social-circle a:hover::before {
+        top: 0;
+        left: 0;
+        opacity: 1;
+      }
+
+      /* Footer text */
+      #footer p {
+        margin: 10px 0;
+        font-size: 14px;
+        color: #ccc;
+      }
+
+      #footer p strong {
+        color: #ffcc00; /* gold accent */
+        font-size: 16px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero {
+          flex-direction: column;
+          height: auto;
+          text-align: center;
+          padding-top: 120px;
+          padding-bottom: 60px;
+        }
+
+        .hero-text,
+        .hero-media {
+          width: 100%;
+        }
+
+        .hero-media video {
+          height: 55vh;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+          position: absolute;
+          top: 85px;
+          right: 40px;
+          background: #24243e;
+          padding: 20px;
+          border-radius: 10px;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        nav ul.show {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+      }
+    </style>
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo-area">
+        <img src="/assets/logo.png" alt="Logo" />
+        <div class="community-name">Music Rythm Circle</div>
+      </div>
+
+      <nav>
+        <ul id="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>
+          Discover Your<br />
+          Musical Journey
+        </h1>
+        <p>
+          A modern platform built for rising singers and artists, giving them a
+          chance to showcase their talent and shine globally.
+        </p>
+
+        <a href="#contact">
+          <button class="hero-btn">Join Now →</button>
+        </a>
+      </div>
+
+      <div class="hero-media">
+        <video id="heroVid" src="/assets/student.mp4"></video>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <h2>About Our Community</h2>
+      <p>
+        Music Rythm Community is a home for passionate singers, musicians,
+        composers, and performers. We help artists grow, collaborate, and learn
+        from experts while offering real opportunities to showcase their talent.
+        Join our movement and step into a brighter musical future.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-container">
+        <h2>Get in Touch</h2>
+        <p class="contact-sub">
+          Have questions, ideas, or want to collaborate? Reach out to us!
+        </p>
+
+        <div class="contact-details">
+          <p><strong>Email:</strong> musicrythmcommunity@gmail.com</p>
+          <p><strong>Address:</strong> Pune, Maharashtra, India</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="social-circle">
+        <a href="https://www.instagram.com/"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a href="https://www.whatsapp.com/?lang=en"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+        <a href="https://www.facebook.com/"
+          ><i class="fab fa-facebook-f"></i
+        ></a>
+        <a href="https://x.com/"><i class="fab fa-twitter"></i></a>
+      </div>
+
+      <p><strong>Music Rythm Circle </strong></p>
+      <p>© 2025 All Rights Reserved</p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("nav-links").classList.toggle("show");
+      }
+
+      // Enable video audio on click
+      document.getElementById("heroVid").addEventListener("click", function () {
+        this.muted = false;
+        this.play();
+      });
+    </script>
+  </body>
+</html>
